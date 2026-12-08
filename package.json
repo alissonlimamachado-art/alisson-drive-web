@@ -1,0 +1,14 @@
+{
+  "name": "alisson-drive-web",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "telegram": "2.26.22"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "esbuild-plugins-node-modules-polyfill": "1.6.8"
+  }
+}

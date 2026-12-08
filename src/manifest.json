@@ -1,0 +1,12 @@
+{
+  "name": "Alisson Drive",
+  "short_name": "Alisson Drive",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F2F5FA",
+  "theme_color": "#2A80F2",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

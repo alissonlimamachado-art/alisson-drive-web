@@ -344,6 +344,7 @@
 
   function desenharTudo() {
     desenharNav();
+    desenharLateral();
     desenharChips();
     desenharConteudo();
   }
@@ -650,25 +651,38 @@
     ]);
   }
 
-  function gaveta() {
-    const fundo = el('div', 'fundo'); fundo.style.alignItems = 'stretch'; fundo.style.justifyContent = 'flex-start';
-    const g = el('div', 'gaveta', '<div class="marca"><img src="icon-192.png" alt=""><span>Alisson Drive</span></div>');
-    const op = (ic, txt, fn, on) => { const b = el('button', 'opc' + (on ? ' on' : ''), `${svg(ic)}<span>${esc(txt)}</span>`); b.onclick = () => { fundo.remove(); fn(); }; g.append(b); };
+  // itens do menu lateral (gaveta no celular, barra fixa no computador)
+  function montarMenu(g, fechar) {
+    const op = (ic, txt, fn, on) => { const b = el('button', 'opc' + (on ? ' on' : ''), `${svg(ic)}<span>${esc(txt)}</span>`); b.onclick = () => { fechar(); fn(); }; g.append(b); };
+    const naPasta = (n) => vista === 'arquivos' && caminho[0] === n && !$('busca').value;
     op('casa', 'Início', () => irPara('inicio'), vista === 'inicio');
-    op('pasta', 'Meu Drive', () => { caminho = []; irPara('arquivos'); }, vista === 'arquivos');
+    op('pasta', 'Meu Drive', () => { caminho = []; irPara('arquivos'); }, vista === 'arquivos' && !caminho.length);
     op('estrelaV', 'Com estrela', () => irPara('estrela'), vista === 'estrela');
     op('foto', 'Fotos e vídeos', () => irPara('fotos'), vista === 'fotos');
     g.append(el('hr'));
-    Object.keys(locais).forEach((n) => op(n === SALVAS ? 'nuvem' : 'pasta', n, () => { vista = 'arquivos'; caminho = [n]; tipo = 'todos'; $('busca').value = ''; desenharTudo(); }));
+    Object.keys(locais).forEach((n) => op(n === SALVAS ? 'nuvem' : 'pasta', n, () => { vista = 'arquivos'; caminho = [n]; tipo = 'todos'; $('busca').value = ''; desenharTudo(); window.scrollTo(0, 0); }, naPasta(n)));
     g.append(el('hr'));
     op('atualizar', 'Atualizar', () => seguro(async () => { await carregarLocais(); await carregar(); }));
     const tot = todos.reduce((s, i) => s + i.bytes, 0);
     g.append(el('div', 'armaz', `<b style="color:#1F1F1F;font-weight:500">Armazenamento</b><div class="barra"><i></i></div>${todos.length} arquivos · ${tamanho(tot)} usados<br>Guardado no Telegram, sem limite de espaço`));
     const esp = el('div'); esp.style.flex = '1'; g.append(esp);
     g.append(el('div', 'rodape', 'Criado por Alisson Lima Machado'));
+  }
+
+  function gaveta() {
+    const fundo = el('div', 'fundo'); fundo.style.alignItems = 'stretch'; fundo.style.justifyContent = 'flex-start';
+    const g = el('div', 'gaveta', '<div class="marca"><img src="icon-192.png" alt=""><span>Alisson Drive</span></div>');
+    montarMenu(g, () => fundo.remove());
     g.style.overflowY = 'auto';
     fundo.onclick = (e) => { if (e.target === fundo) fundo.remove(); };
     fundo.append(g); document.body.append(fundo);
+  }
+
+  // barra lateral fixa, igual ao Google Drive no computador
+  function desenharLateral() {
+    const g = $('lateral'); g.innerHTML = '<div class="marca"><img src="icon-192.png" alt=""><span>Alisson Drive</span></div>';
+    const novo = el('button', 'novo-lat', svg('mais') + 'Novo'); novo.onclick = menuNovo; g.append(novo);
+    montarMenu(g, () => {});
   }
 
   // ---------- abrir / baixar ----------

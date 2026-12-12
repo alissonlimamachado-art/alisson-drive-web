@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alisson Drive</title>
-<meta name="theme-color" content="#2A80F2">
+<meta name="theme-color" content="#F8FAFD">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Alisson Drive">
@@ -12,71 +12,171 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <style>
-  :root { --azul:#2A80F2; --azul2:#1A61CC; --fundo:#F2F5FA; --texto:#1F2433; --cinza:#737A8C; --linha:#E6E8EF; }
+  :root { --azul:#0B57D0; --azulc:#C2E7FF; --fundo:#F8FAFD; --sup:#FFFFFF; --pill:#E9EEF6;
+    --texto:#1F1F1F; --cinza:#444746; --cinza2:#747775; --linha:#E1E3E1; --hover:#F0F4F9; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { margin:0; height:100%; background:var(--fundo); color:var(--texto);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    font-family:"Google Sans",Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  body { overscroll-behavior-y:none; }
+  svg { width:24px; height:24px; fill:currentColor; flex:none; }
+  button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0; }
+  .oculto { display:none !important; }
+
+  /* telas de entrada */
   .tela { display:none; min-height:100%; flex-direction:column; }
   .tela.ativa { display:flex; }
   .centro { max-width:440px; width:100%; margin:0 auto; padding:24px; display:flex; flex-direction:column; gap:12px; flex:1; }
-  .titulo { color:var(--azul); font-size:32px; font-weight:700; text-align:center; margin-top:10vh; }
-  .sub { text-align:center; color:var(--texto); font-size:15px; line-height:1.4; }
-  input[type=text],input[type=tel],input[type=password],input[type=search],input[type=number] {
-    width:100%; height:48px; border:1px solid var(--linha); border-radius:10px; padding:0 14px;
+  .logo { display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:10vh; }
+  .logo img { width:72px; height:72px; border-radius:18px; }
+  .logo b { font-size:28px; font-weight:500; color:var(--texto); }
+  .sub { text-align:center; font-size:15px; line-height:1.45; color:var(--cinza); }
+  input.campo { width:100%; height:52px; border:1px solid var(--cinza2); border-radius:8px; padding:0 14px;
     font-size:16px; background:#fff; color:var(--texto); outline:none; }
-  input:focus { border-color:var(--azul); }
-  button { font:inherit; cursor:pointer; border:0; }
-  .btn { height:50px; border-radius:10px; background:var(--azul); color:#fff; font-size:16px; font-weight:700; }
-  .btn:active { background:var(--azul2); }
-  .btn:disabled { opacity:.45; }
-  .btn.cinza { background:#4D5973; }
-  .aviso { text-align:center; color:#596073; font-size:14px; min-height:20px; padding:4px 10px; }
-  .rodape { text-align:center; color:#8C94A6; font-size:11px; padding:8px 0 calc(8px + env(safe-area-inset-bottom)); }
-  .oculto { display:none !important; }
+  input.campo:focus { border:2px solid var(--azul); padding:0 13px; }
+  .btn { height:48px; border-radius:24px; background:var(--azul); color:#fff; font-size:15px; font-weight:500; }
+  .btn:disabled { opacity:.4; }
+  .btn.claro { background:var(--pill); color:var(--azul); }
+  .aviso { text-align:center; color:var(--cinza); font-size:14px; min-height:20px; }
+  .rodape { text-align:center; color:var(--cinza2); font-size:11px; padding:8px 0 calc(8px + env(safe-area-inset-bottom)); }
+
   /* principal */
-  .topo { background:var(--azul); color:#fff; display:flex; align-items:center; padding:calc(10px + env(safe-area-inset-top)) 14px 10px; gap:8px; position:sticky; top:0; z-index:5; }
-  .topo h1 { font-size:21px; margin:0; flex:1; }
-  .topo button { background:rgba(0,0,0,.18); color:#fff; border-radius:8px; padding:8px 14px; font-size:14px; }
-  .trilha { display:flex; align-items:center; gap:10px; padding:8px 10px; }
-  .trilha button { background:#DBE3F2; color:var(--azul); font-weight:700; border-radius:8px; padding:9px 12px; font-size:14px; }
-  .trilha button:disabled { opacity:.35; }
-  .trilha span { font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; direction:rtl; text-align:left; flex:1; }
-  .abas { display:flex; gap:4px; padding:0 6px 6px; }
-  .abas button { flex:1; height:36px; border-radius:6px; background:#DBE3F2; color:#334059; font-size:13px; }
-  .abas button.on { background:var(--azul); color:#fff; font-weight:700; }
-  .busca { padding:0 8px 4px; }
-  .busca input { height:44px; }
-  .lista { flex:1; background:var(--fundo); }
-  .item { display:flex; align-items:center; gap:12px; background:#fff; padding:8px 14px; border-bottom:1px solid var(--linha); min-height:68px; cursor:pointer; }
-  .item:active { background:#E6F0FF; }
-  .ico { width:46px; height:40px; border-radius:8px; color:#fff; font-weight:700; font-size:12px; display:flex; align-items:center; justify-content:center; flex:none; overflow:hidden; background-size:cover; background-position:center; }
-  .txt { flex:1; min-width:0; }
-  .nome { font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .info { font-size:12px; color:var(--cinza); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .baixo { display:flex; gap:10px; padding:8px 10px; position:sticky; bottom:0; background:var(--fundo); }
-  .baixo .btn { flex:1; }
-  .baixo .btn.cinza { flex:.55; }
-  /* janela do arquivo */
-  .fundo-modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:flex-end; justify-content:center; z-index:20; }
-  .modal { background:#fff; width:100%; max-width:520px; border-radius:16px 16px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:10px; }
-  .modal h3 { margin:0; font-size:17px; word-break:break-word; }
-  .modal img, .modal video { max-width:100%; max-height:50vh; border-radius:8px; align-self:center; }
-  .modal a.btn { display:flex; align-items:center; justify-content:center; text-decoration:none; }
+  #t-principal { padding-bottom:calc(80px + env(safe-area-inset-bottom)); }
+  .topo { position:sticky; top:0; z-index:6; background:var(--fundo); padding:calc(8px + env(safe-area-inset-top)) 12px 4px; }
+  .pesquisa { display:flex; align-items:center; gap:4px; height:52px; background:var(--pill); border-radius:26px; padding:0 6px; }
+  .pesquisa input { flex:1; min-width:0; border:0; background:none; font-size:16px; outline:none; color:var(--texto); height:100%; }
+  .pesquisa input::-webkit-search-cancel-button { display:none; -webkit-appearance:none; }
+  .pesquisa input::placeholder { color:var(--cinza); }
+  .icobtn { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--cinza); flex:none; }
+  .icobtn:active { background:rgba(0,0,0,.08); }
+  .avatar { width:32px; height:32px; border-radius:50%; background:#0B8043; color:#fff; font-size:15px; font-weight:500;
+    display:flex; align-items:center; justify-content:center; margin:0 6px; flex:none; }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:10px 12px 6px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; height:32px; padding:0 14px; border:1px solid var(--cinza2); border-radius:8px; font-size:14px; color:var(--cinza);
+    display:flex; align-items:center; gap:6px; background:var(--sup); }
+  .chip.on { background:var(--azulc); border-color:var(--azulc); color:#001D35; font-weight:500; }
+  .chip.on::before { content:"✓"; font-size:13px; }
+  .carga { height:3px; background:transparent; overflow:hidden; margin:0 12px; border-radius:2px; }
+  .carga.on { background:var(--azulc); }
+  .carga.on::after { content:""; display:block; height:100%; width:35%; background:var(--azul); animation:anda 1.1s infinite ease-in-out; }
+  @keyframes anda { from { transform:translateX(-100%); } to { transform:translateX(300%); } }
+
+  .secao { display:flex; align-items:center; gap:6px; padding:14px 16px 6px; }
+  .secao h2 { flex:1; margin:0; font-size:16px; font-weight:500; display:flex; align-items:center; gap:6px; min-width:0; }
+  .secao h2 span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ordem { display:flex; align-items:center; gap:4px; font-size:14px; color:var(--cinza); font-weight:500; padding:6px 8px; border-radius:8px; }
+  .ordem svg { width:18px; height:18px; }
+  .ordem.desc svg { transform:rotate(180deg); }
+  .trilha { display:flex; align-items:center; gap:2px; padding:2px 8px 0; font-size:13px; color:var(--cinza); overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+  .trilha::-webkit-scrollbar { display:none; }
+  .trilha button { padding:6px 6px; border-radius:6px; color:var(--cinza); }
+  .trilha button:last-child { color:var(--texto); font-weight:500; }
+
+  .pastas-sug { display:flex; gap:10px; overflow-x:auto; padding:4px 12px 8px; scrollbar-width:none; }
+  .pastas-sug::-webkit-scrollbar { display:none; }
+  .cartao-pasta { flex:none; width:170px; height:62px; background:var(--pill); border-radius:12px; display:flex; align-items:center; gap:10px; padding:0 12px; text-align:left; }
+  .cartao-pasta div { min-width:0; }
+  .cartao-pasta b { display:block; font-size:14px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cartao-pasta small { font-size:12px; color:var(--cinza); }
+
+  /* lista */
+  .linha { display:flex; align-items:center; gap:14px; padding:6px 4px 6px 16px; min-height:64px; cursor:pointer; }
+  .linha:active { background:var(--hover); }
+  .linha .ico { width:40px; height:40px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex:none; overflow:hidden; background-size:cover; background-position:center; }
+  .linha .txt { flex:1; min-width:0; }
+  .nome { font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; gap:4px; }
+  .nome span { overflow:hidden; text-overflow:ellipsis; }
+  .nome svg { width:15px; height:15px; color:var(--cinza); }
+  .info { font-size:12.5px; color:var(--cinza); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* grade */
+  .grade { align-items:start; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; padding:6px 12px; }
+  .cartao { background:var(--pill); border-radius:12px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; }
+  .cartao .cab { display:flex; align-items:center; gap:8px; padding:4px 0 4px 10px; min-height:44px; }
+  .cartao .cab .nome { flex:1; font-size:13.5px; font-weight:500; }
+  .cartao .cab svg.tp { width:20px; height:20px; }
+  .cartao .vis { margin:0 8px 8px; height:118px; border-radius:8px; background:#fff center/cover no-repeat; display:flex; align-items:center; justify-content:center; }
+  .cartao .vis svg { width:56px; height:56px; }
+  .cartao.pasta { flex-direction:row; align-items:center; min-height:52px; }
+  .cartao.pasta .cab { flex:1; min-width:0; }
+
+  /* fotos */
+  .mes { padding:14px 16px 6px; font-size:15px; font-weight:500; }
+  .mosaico { display:grid; grid-template-columns:repeat(auto-fill,minmax(105px,1fr)); gap:3px; padding:0 3px; }
+  .mosaico div { aspect-ratio:1; background:var(--pill) center/cover no-repeat; position:relative; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--cinza2); }
+  .mosaico div.vid::after { content:""; position:absolute; right:6px; bottom:6px; width:0; height:0; border-left:12px solid #fff; border-top:8px solid transparent; border-bottom:8px solid transparent; filter:drop-shadow(0 0 2px rgba(0,0,0,.6)); }
+
+  .vazio { text-align:center; color:var(--cinza); padding:50px 24px; font-size:15px; line-height:1.5; }
+  .vazio svg { width:96px; height:96px; color:#C4C7C5; display:block; margin:0 auto 10px; }
+
+  /* botão novo e barra de baixo */
+  .fab { position:fixed; right:16px; bottom:calc(92px + env(safe-area-inset-bottom)); z-index:7; height:56px; padding:0 20px 0 16px; border-radius:16px;
+    background:var(--azulc); color:#001D35; font-size:15px; font-weight:500; display:flex; align-items:center; gap:10px; box-shadow:0 2px 6px rgba(0,0,0,.22); }
+  .nav { position:fixed; left:0; right:0; bottom:0; z-index:7; background:#F0F4F9; display:flex; padding:10px 0 calc(12px + env(safe-area-inset-bottom)); }
+  .nav button { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; font-size:12px; color:var(--cinza); font-weight:500; }
+  .nav button i { width:56px; height:30px; border-radius:15px; display:flex; align-items:center; justify-content:center; }
+  .nav button.on { color:var(--texto); }
+  .nav button.on i { background:var(--azulc); color:#001D35; }
+
+  /* folhas de opções (de baixo para cima) */
+  .fundo { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:20; display:flex; align-items:flex-end; justify-content:center; }
+  .folha { background:#fff; width:100%; max-width:560px; border-radius:24px 24px 0 0; padding:8px 0 calc(12px + env(safe-area-inset-bottom)); max-height:85vh; overflow-y:auto; }
+  .folha .puxa { width:32px; height:4px; border-radius:2px; background:#C4C7C5; margin:6px auto 8px; }
+  .folha .cab { display:flex; align-items:center; gap:14px; padding:6px 20px 12px; border-bottom:1px solid var(--linha); margin-bottom:6px; }
+  .folha .cab .t { flex:1; min-width:0; }
+  .folha .cab b { display:block; font-weight:500; font-size:16px; word-break:break-word; }
+  .folha .cab small { color:var(--cinza); font-size:13px; }
+  .opc { display:flex; align-items:center; gap:20px; width:100%; padding:0 22px; height:52px; font-size:15px; color:var(--texto); text-align:left; }
+  .opc svg { color:var(--cinza); }
+  .opc:active { background:var(--hover); }
+  .opc.vermelho, .opc.vermelho svg { color:#B3261E; }
+  .det { padding:4px 22px 10px; font-size:14px; line-height:1.9; color:var(--cinza); }
+  .det b { color:var(--texto); font-weight:500; display:block; margin-top:6px; line-height:1.4; }
+
+  /* menu lateral */
+  .gaveta { position:fixed; top:0; bottom:0; left:0; width:300px; max-width:85vw; background:#fff; z-index:21; border-radius:0 16px 16px 0;
+    padding:calc(18px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:2px; }
+  .gaveta .marca { display:flex; align-items:center; gap:10px; padding:0 12px 16px; font-size:21px; }
+  .gaveta .marca img { width:34px; height:34px; border-radius:8px; }
+  .gaveta .opc { border-radius:26px; padding:0 16px; height:50px; }
+  .gaveta .opc.on { background:var(--azulc); }
+  .gaveta hr { border:0; border-top:1px solid var(--linha); margin:8px 0; }
+  .armaz { padding:6px 16px; font-size:13px; color:var(--cinza); line-height:1.5; }
+  .armaz .barra { height:4px; background:var(--pill); border-radius:2px; margin:6px 0; overflow:hidden; }
+  .armaz .barra i { display:block; height:100%; width:100%; background:var(--azul); }
+
+  /* visualizador */
+  .visor { position:fixed; inset:0; z-index:30; background:#111; color:#fff; display:flex; flex-direction:column; }
+  .visor .barra-v { display:flex; align-items:center; gap:2px; padding:calc(6px + env(safe-area-inset-top)) 4px 6px; background:rgba(0,0,0,.6); }
+  .visor .barra-v .icobtn { color:#fff; }
+  .visor .barra-v b { flex:1; min-width:0; font-weight:500; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .visor .corpo { flex:1; display:flex; align-items:center; justify-content:center; overflow:auto; padding:8px; }
+  .visor img, .visor video { max-width:100%; max-height:100%; }
+  .visor audio { width:90%; }
+  .visor .sem { text-align:center; display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .visor .sem svg { width:96px; height:96px; }
+  .visor .sem .btn { padding:0 26px; display:flex; align-items:center; text-decoration:none; }
+
+  .aviso-baixo { position:fixed; left:12px; right:12px; bottom:calc(160px + env(safe-area-inset-bottom)); z-index:19; margin:0 auto; max-width:520px;
+    background:#303030; color:#F2F2F2; border-radius:8px; padding:12px 16px; font-size:14px; box-shadow:0 3px 8px rgba(0,0,0,.3); }
+  .aviso-baixo .prog { height:3px; background:#555; border-radius:2px; margin-top:8px; overflow:hidden; }
+  .aviso-baixo .prog i { display:block; height:100%; background:#A8C7FA; width:0; transition:width .2s; }
+  @media (min-width:900px) { .topo, .chips, #conteudo { max-width:1100px; margin-left:auto; margin-right:auto; } }
 </style>
 </head>
 <body>
 
 <section id="t-inicio" class="tela ativa">
-  <div class="centro"><div class="titulo">Alisson Drive</div><div class="aviso" data-aviso></div></div>
+  <div class="centro"><div class="logo"><img src="icon-192.png" alt=""><b>Alisson Drive</b></div><div class="aviso" data-aviso></div></div>
   <div class="rodape">Criado por Alisson Lima Machado</div>
 </section>
 
 <section id="t-chave" class="tela">
   <div class="centro">
-    <div class="titulo">Alisson Drive</div>
+    <div class="logo"><img src="icon-192.png" alt=""><b>Alisson Drive</b></div>
     <div class="sub">Primeiro acesso: digite a chave do Telegram.<br>É a mesma api_id e api_hash do programa do PC (my.telegram.org).</div>
-    <input id="api_id" type="number" inputmode="numeric" placeholder="api_id (só números)">
-    <input id="api_hash" type="text" placeholder="api_hash" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <input id="api_id" class="campo" type="number" inputmode="numeric" placeholder="api_id (só números)">
+    <input id="api_hash" class="campo" type="text" placeholder="api_hash" autocapitalize="off" autocorrect="off" spellcheck="false">
     <button class="btn" id="b-chave">Continuar</button>
     <div class="aviso" data-aviso></div>
   </div>
@@ -85,12 +185,12 @@
 
 <section id="t-login" class="tela">
   <div class="centro">
-    <div class="titulo">Alisson Drive</div>
+    <div class="logo"><img src="icon-192.png" alt=""><b>Alisson Drive</b></div>
     <div class="sub">Entre com a sua conta do Telegram</div>
-    <input id="telefone" type="tel" placeholder="Celular com DDD. Ex.: 86 99999-9999">
+    <input id="telefone" class="campo" type="tel" placeholder="Celular com DDD. Ex.: 86 99999-9999">
     <button class="btn" id="b-codigo">Enviar código</button>
-    <input id="codigo" type="number" inputmode="numeric" placeholder="Código que chegou no Telegram" disabled>
-    <input id="senha" type="password" class="oculto" placeholder="Senha de duas etapas">
+    <input id="codigo" class="campo" type="number" inputmode="numeric" placeholder="Código que chegou no Telegram" disabled>
+    <input id="senha" class="campo oculto" type="password" placeholder="Senha de duas etapas">
     <button class="btn" id="b-entrar" disabled>Entrar</button>
     <div class="aviso" data-aviso></div>
   </div>
@@ -98,21 +198,22 @@
 </section>
 
 <section id="t-principal" class="tela">
-  <div class="topo"><h1>Alisson Drive</h1><button id="b-sair">Sair</button></div>
-  <div class="trilha"><button id="b-voltar" disabled>&lt; Voltar</button><span id="trilha">Início</span></div>
-  <div class="abas" id="abas">
-    <button data-aba="todos" class="on">Todos</button><button data-aba="fotos">Fotos</button>
-    <button data-aba="videos">Vídeos</button><button data-aba="docs">Docs</button><button data-aba="audios">Áudios</button>
+  <div class="topo">
+    <div class="pesquisa">
+      <button class="icobtn" id="b-menu" aria-label="Menu"></button>
+      <input id="busca" type="search" placeholder="Pesquisar no Drive" autocomplete="off">
+      <button class="icobtn oculto" id="b-limpar" aria-label="Limpar"></button>
+      <button class="avatar" id="b-conta" aria-label="Conta">A</button>
+    </div>
   </div>
-  <div class="busca"><input id="busca" type="search" placeholder="Buscar arquivo nesta pasta..."></div>
-  <div class="aviso" data-aviso></div>
-  <div class="lista" id="lista"></div>
-  <div class="baixo">
-    <button class="btn" id="b-enviar">+ Enviar arquivo</button>
-    <button class="btn cinza" id="b-atualizar">Atualizar</button>
-  </div>
-  <input id="arquivo" type="file" multiple class="oculto">
+  <div class="chips" id="chips"></div>
+  <div class="carga" id="carga"></div>
+  <main id="conteudo"></main>
   <div class="rodape">Criado por Alisson Lima Machado</div>
+  <button class="fab" id="b-novo"></button>
+  <nav class="nav" id="nav"></nav>
+  <input id="arquivo" type="file" multiple class="oculto">
+  <input id="midia" type="file" multiple accept="image/*,video/*" class="oculto">
 </section>
 
 <script src="gram.js"></script>
